@@ -23,7 +23,7 @@ func TestVersionRules(t *testing.T) {
 
 // TestRetirementRequiresConfirmation checks the opt-in policy and recovery between samples.
 func TestRetirementRequiresConfirmation(t *testing.T) {
-	dir := t.TempDir()
+	dir := localTestDir(t)
 	exe := filepath.Join(dir, "service")
 	s := Spec{Executable: "service"}
 	if s.WatchAppGone(t.Context(), dir) {

@@ -6,7 +6,7 @@
 | `guard` | Check tracked source and documentation for domain leakage |
 | `fsutil` | Bounded file operations, atomic JSON, ACLs and trusted system paths |
 | `bundlesig` | Manifest signing, application-specific verification and architecture checks |
-| `localipc` | Socket peer credentials and default-deny access |
+| `localipc` | Socket peer credentials, Windows mandatory labels and default-deny access · `ProcessIdentity`, `integrityRID` |
 | `service` | Installation source binding, version policy, transactional replacement and retirement |
 | `signcli` | Exclusive key generation and application-scoped signing commands |
 | `sessionagent` | Seat validation and bounded session transport |

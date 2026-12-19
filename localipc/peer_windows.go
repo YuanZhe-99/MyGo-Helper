@@ -3,6 +3,8 @@ package localipc
 import (
 	"fmt"
 	"net"
+	"strconv"
+	"strings"
 	"time"
 	"unsafe"
 
@@ -182,7 +184,7 @@ func tokenAppContainer(tok windows.Token) (bool, error) {
 func tokenIntegrityRID(tok windows.Token) (uint32, error) {
 	var n uint32
 	_ = windows.GetTokenInformation(tok, windows.TokenIntegrityLevel, nil, 0, &n)
-	if n == 0 {
+	if n < uint32(unsafe.Sizeof(windows.Tokenmandatorylabel{})) {
 		return 0, fmt.Errorf("missing token integrity level")
 	}
 	buf := make([]byte, n)
@@ -190,14 +192,21 @@ func tokenIntegrityRID(tok windows.Token) (uint32, error) {
 		return 0, err
 	}
 	tml := (*windows.Tokenmandatorylabel)(unsafe.Pointer(&buf[0]))
-	if tml.Label.Sid == nil {
-		return 0, fmt.Errorf("nil integrity SID")
+	return integrityRID(tml.Label.Sid)
+}
+
+// integrityRID reads a single RID from the canonical Windows mandatory label.
+// Avoid APIs returning interior pointers into a Go-allocated token buffer.
+func integrityRID(sid *windows.SID) (uint32, error) {
+	if sid == nil || !sid.IsValid() {
+		return 0, fmt.Errorf("invalid integrity SID")
 	}
-	cnt := tml.Label.Sid.SubAuthorityCount()
-	if cnt == 0 {
-		return 0, fmt.Errorf("empty integrity SID")
+	text, ok := strings.CutPrefix(sid.String(), "S-1-16-")
+	if !ok {
+		return 0, fmt.Errorf("unexpected integrity SID authority")
 	}
-	return tml.Label.Sid.SubAuthority(uint32(cnt - 1)), nil
+	rid, err := strconv.ParseUint(text, 10, 32)
+	return uint32(rid), err
 }
 
 // CurrentSID is this process's user SID (the owner of a user daemon).
