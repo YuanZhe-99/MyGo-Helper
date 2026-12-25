@@ -26,7 +26,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## golang.org/x/sys@v0.51.0 and golang.org/x/mod@v0.43.0
+## golang.org/x/sys@v0.51.0 and golang.org/x/mod@v0.44.0
 
 Copyright 2009 The Go Authors.
 

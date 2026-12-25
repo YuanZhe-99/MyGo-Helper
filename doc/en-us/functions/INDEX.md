@@ -1,14 +1,16 @@
-# Package index
+# Package Index
 
-| Package | Purpose |
+Each row covers one package in `github.com/YuanZhe-99/MyGo-Helper`, its responsibility, and its primary exported types, functions, methods, constants, and sentinel errors.
+
+| Package | Responsibility & Primary Exported Declarations |
 |---|---|
-| `tools/checkdocs` | Compare language trees and Markdown structure |
-| `guard` | Check tracked source and documentation for domain leakage |
-| `fsutil` | Bounded file operations, atomic JSON, ACLs and trusted system paths |
-| `bundlesig` | Manifest signing, application-specific verification and architecture checks |
-| `localipc` | Socket peer credentials, Windows mandatory labels and default-deny access · `ProcessIdentity`, `integrityRID` |
-| `service` | Installation source binding, version policy, transactional replacement and retirement |
-| `signcli` | Exclusive key generation and application-scoped signing commands |
-| `sessionagent` | Seat validation and bounded session transport |
-| `sealedkey` | Linux credential sealing and opening with a fixed system tool |
-| `storemove` | Verify builds, persistence and identity before parking a source store |
+| `bundlesig` | Release manifest signing (`bundle.json`, Ed25519 `bundle.sig`, optional FIPS 204 ML-DSA-65 `bundle.pqsig`), TOCTOU-free `os.Root` bundle verification, development install policy, domain-separated standalone package signatures, and ELF/PE/Mach-O header validation · `Manifest`, `Bundle`, `Bundle.Names`, `Verifier`, `Verifier.Read`, `Verifier.ReadInstall`, `Sign`, `ParsePublicKey`, `ParsePQ`, `SignPackage`, `VerifyPackage`, `VerifyExecutablePlatform`, `ErrNoKey` |
+| `fsutil` | Atomic file and JSON persistence, bounded symlink- and reparse-point-safe regular-file I/O in paths and `os.Root`, native Windows Owner/DACL lockdown, root/Administrator ancestor-chain verification, fixed system binary lookup, DLL search hardening, and Unix `RLIMIT_NOFILE` raising · `WriteFileAtomic`, `WriteFileAtomicInRoot`, `ReadRegularFileLimited`, `ReadRegularFileInRoot`, `SafePathComponent`, `WriteJSON`, `ReadJSON`, `ResolveRealPath`, `IsReparseOrSymlink`, `VerifyAdminOnlyPath`, `VerifyNonWorldOrGroupWritable`, `SystemBin`, `TrustedPATH`, `HardenDLLSearchOrder`, `RaiseFileLimit`, `ErrSymlink`, `ErrNotRegular`, `ErrTooLarge`; Windows: `LockDownAdminDir`, `LockDownSocketFile`, `ProgramFilesDir`, `ProgramDataDir`, `SystemDir` |
+| `guard` | Repository boundary verification scanning tracked and untracked file names and UTF-8 text against domain-specific fingerprints · `TestNoDomainLeak` |
+| `localipc` | Local Unix/`AF_UNIX` socket directory validation, stale-socket recovery, connect-time kernel peer credentials (including Windows PID-reuse and Mandatory Integrity Level checks), and default-deny least-privilege scope tables · `Peer`, `Peer.TrustedToken`, `Peer.IsAdmin`, `Peer.CallerKey`, `PeerCredentials`, `ServerPeer`, `IntegrityMedium`, `Permissions`, `Permissions.Grant`, `Scope` (`Denied`, `Read`, `Write`, `Owner`), `ScopeTable`, `ScopeTable.Allows`, `Socket`, `Socket.Listen`, `CheckSocketDir`; Unix: `SecureSocket`, `SocketCredentials`; Windows: `ProcessIdentity`, `CurrentSID` |
+| `sealedkey` | Linux 32-byte service credential encryption and decryption through `/usr/bin/systemd-creds` over private pipes without command-line secret exposure · `Seal`, `Open` |
+| `service` | Source-bound privileged service installation, SemVer-checked transactional binary replacement with reverse rollback, Windows SCM / Linux `systemd` / macOS `launchd` helpers, and opt-in two-sample application retirement · `Spec`, `Spec.Path`, `Spec.Validate`, `Spec.ValidateWith`, `Spec.ReadFiles`, `Spec.ReadSource`, `Spec.Replace`, `Spec.Inspect`, `Spec.ServiceUnit`, `Spec.SocketUnit`, `Spec.AgentUnit`, `Spec.WatchAppGone`, `Manager`, `Manager.Install`, `Manager.SelfUpdate`, `Manager.Uninstall`, `Manager.RestartFailed`, `Status`, `InstallBundle`, `CheckVersion`, `UpdateSource`, `DropPending`, `Missing`, `Plist`, `ErrBusy`; Linux: `Spec.InstallUnits`, `Spec.RemoveUnits`; Unix: `System`; Windows: `Spec.RegisterWindows`, `Spec.StopWindows`, `QueryService` |
+| `sessionagent` | Active non-root console seat UID parsing, desktop session-agent pipe/socket transport validation, and bounded message reads · `SeatUID`, `Bridge`, `Bridge.Arguments`, `ReadBounded` |
+| `signcli` | Reusable release signing CLI (`keygen`, `sign`, `bundle`) with exclusive `0600` key creation and environment-variable secret input · `Config`, `Config.Run`, `Config.Sign`, `Keygen` |
+| `storemove` | Build-, persistence-, and `DeviceID`-verified one-time identity store migration between user and service engines before source parking · `Status`, `Endpoint`, `Move`, `CheckPersistence`, `ErrBuild`, `ErrIdentity` |
+| `tools/checkdocs` | Documentation verification CLI checking file-for-file parity, heading levels, table row counts, and byte-identical fenced code blocks across `doc/*/` language directories · `main` |
