@@ -1,5 +1,10 @@
 # Version History
 
+## v0.1.2
+
+- `Spec.WatchAppGoneOnChange` coalesces directory events and keeps a separate one-minute confirmation window before reporting an absent installation. Hosts without a live event source retain minute-based checks.
+- Verified Go `1.27.5`, `github.com/cloudflare/circl` `v1.6.5`, `golang.org/x/mod` `v0.44.0` and `golang.org/x/sys` `v0.51.0`. Direct dependencies are unchanged.
+
 ## v0.1.1
 
 - **Dependencies**: Updated `golang.org/x/mod` from `v0.43.0` to `v0.44.0` (`github.com/cloudflare/circl` `v1.6.5` and `golang.org/x/sys` `v0.51.0` checked, unchanged on Go `1.27.5`).

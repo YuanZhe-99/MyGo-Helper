@@ -42,3 +42,5 @@
 `Permissions.Grant` 将经核验的 `Peer` 映射为 `Denied`、`Read`、`Write` 或 `Owner`，再由 `ScopeTable.Allows` 强制校验每个动作所需的最低权限范围并拒绝未定义动作。所有基于组的授权（`WriteGIDs`、`ReadGIDs`、`GroupSIDs`、`AdminsWrite`）最高只授予 `Write` 或 `Read`，**绝不**提升为 `Owner`。`Socket.Listen` 会向上核验直至 `RuntimeDir` 的父目录所有权（`CheckSocketDir`），并仅在确认既有路径为套接字、探测连接返回 `ECONNREFUSED` / `WSAECONNREFUSED` 且底层文件节点未发生变化时才移除残留套接字。
 
 应用路径缺失或不可读本身绝不授权自动删除用户或服务数据。`Missing` 将本地磁盘上真实的 `ENOENT` 不存在与权限拒绝、网络路径或重解析点严格区分开来；自动停用（`Spec.WatchAppGone`）仅在宿主显式开启 `Spec.SelfDisable` 且连续两次间隔一分钟均确认主程序缺失后才会触发。在 Linux 上，`sealedkey` 通过私有标准输入/输出管道调用 `/usr/bin/systemd-creds` 封装和解封 32 字节密钥，不在命令行参数或日志中暴露机密。`sessionagent` 负责核验非 root 活动控制台席位记录（`SeatUID`）、校验严格的 Windows 单向命名管道对（`\\.\pipe\<prefix>.agent.<hex>.down` / `.up` + `HelperPID`）或固定绝对路径 Unix 套接字（`Bridge.Arguments`），并限制输入消息体积（`ReadBounded`）。在用户进程与服务进程之间迁移有状态身份时，`storemove.Move` 先核验两端 `Version` 与 `Build` 一致、源存储已解锁且目标端支持 `"os-store"` 持久化（`CheckPersistence`），再使用一次性随机口令传输单次加密导出文档，并在目标端再次确认 `Version`、`Build`、`DeviceID` 与 `"os-store"` 状态无误后才调用 `src.Park` 将源端驻车。
+
+`Spec.WatchAppGoneOnChange` 收到首次目录变更通知时立即检查，并合并 250 毫秒内的后续变更。首次确认缺失后至少间隔一分钟再次确认，重复事件不会缩短间隔。存在事件源且安装正常时，每 15 分钟兜底检查一次。未提供事件源或事件源已关闭时采用原有的一分钟间隔。

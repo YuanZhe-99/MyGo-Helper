@@ -1,5 +1,10 @@
 # 版本历史
 
+## v0.1.2
+
+- `Spec.WatchAppGoneOnChange` 合并目录变更事件，首次发现安装目录缺失后仍须等待一分钟再确认。宿主没有可用的事件源时，继续按分钟检查。
+- 已核对 Go `1.27.5`、`github.com/cloudflare/circl` `v1.6.5`、`golang.org/x/mod` `v0.44.0` 和 `golang.org/x/sys` `v0.51.0`。直接依赖未变。
+
 ## v0.1.1
 
 - **依赖更新**：将 `golang.org/x/mod` 从 `v0.43.0` 升级至 `v0.44.0`（在 Go `1.27.5` 下核验 `github.com/cloudflare/circl` `v1.6.5` 与 `golang.org/x/sys` `v0.51.0` 已为最新，保持不变）。

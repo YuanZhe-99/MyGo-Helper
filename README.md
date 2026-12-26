@@ -44,7 +44,7 @@ It gives desktop, server, CLI, and mobile Go applications reusable privilege-sep
 Requires **Go 1.27.5** or newer:
 
 ```sh
-go get github.com/YuanZhe-99/MyGo-Helper@v0.1.1
+go get github.com/YuanZhe-99/MyGo-Helper@v0.1.2
 ```
 
 For full step-by-step integration examples across all packages, see the **[User Guide](doc/en-us/user-guide.md)** ([中文用户指南](doc/zh-cn/user-guide.md)).

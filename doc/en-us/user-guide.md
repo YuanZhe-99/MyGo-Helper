@@ -7,7 +7,7 @@ This guide walks through integrating `github.com/YuanZhe-99/MyGo-Helper` into a 
 Add `MyGo-Helper` to a Go 1.27.5+ module:
 
 ```sh
-go get github.com/YuanZhe-99/MyGo-Helper@v0.1.1
+go get github.com/YuanZhe-99/MyGo-Helper@v0.1.2
 ```
 
 Import only the packages your process needs. Every package is headless and free of application-specific global state:

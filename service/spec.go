@@ -245,22 +245,64 @@ func Missing(dir, exe string) bool {
 // WatchAppGone reports confirmed absence after two consecutive minute-spaced checks.
 // Returns: false on cancellation or for hosts that require explicit uninstall.
 func (s Spec) WatchAppGone(ctx context.Context, dir string) bool {
+	return s.WatchAppGoneOnChange(ctx, dir, nil)
+}
+
+// WatchAppGoneOnChange checks a local installation after directory changes and
+// confirms absence at least a minute later. Hosts own the event source. A nil
+// or closed source falls back to the original one-minute sampling contract.
+func (s Spec) WatchAppGoneOnChange(ctx context.Context, dir string, events <-chan struct{}) bool {
 	if !s.SelfDisable || dir == "" {
 		return false
 	}
-	ticker := time.NewTicker(time.Minute)
-	defer ticker.Stop()
-	missing := false
+	return watchAbsence(ctx, events, func() bool { return Missing(dir, s.Executable) })
+}
+
+// watchAbsence performs an immediate first check and coalesces additional events for 250 ms.
+func watchAbsence(ctx context.Context, events <-chan struct{}, missing func() bool) bool {
+	interval := func() time.Duration {
+		if events != nil {
+			return 15 * time.Minute
+		}
+		return time.Minute
+	}
+	timer := time.NewTimer(interval())
+	defer timer.Stop()
+	var confirm, nextScan time.Time
 	for {
 		select {
 		case <-ctx.Done():
 			return false
-		case <-ticker.C:
-			now := Missing(dir, s.Executable)
-			if missing && now {
-				return ctx.Err() == nil
+		case _, ok := <-events:
+			if !ok {
+				events = nil
 			}
-			missing = now
+			deadline := nextScan
+			if !confirm.IsZero() && confirm.Before(deadline) {
+				deadline = confirm
+			}
+			if left := time.Until(deadline); left > 0 {
+				timer.Reset(left)
+				continue
+			}
+		case <-timer.C:
+		}
+		if ctx.Err() != nil {
+			return false
+		}
+		nextScan = time.Now().Add(250 * time.Millisecond)
+		if !missing() {
+			confirm = time.Time{}
+			timer.Reset(interval())
+			continue
+		}
+		if confirm.IsZero() {
+			confirm = time.Now().Add(time.Minute)
+		}
+		if remaining := time.Until(confirm); remaining > 0 {
+			timer.Reset(remaining)
+		} else {
+			return ctx.Err() == nil
 		}
 	}
 }

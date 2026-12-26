@@ -7,7 +7,7 @@
 在 Go 1.27.5 及以上版本的模块中添加 `MyGo-Helper`：
 
 ```sh
-go get github.com/YuanZhe-99/MyGo-Helper@v0.1.1
+go get github.com/YuanZhe-99/MyGo-Helper@v0.1.2
 ```
 
 按进程实际职责按需导入子包。所有包均为无界面实现，不包含任何特定应用的全局状态：
