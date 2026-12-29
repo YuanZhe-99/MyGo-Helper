@@ -39,7 +39,7 @@
 
 ## 验证覆盖范围
 
-持续集成工作流（`.github/workflows/verify.yml`）在 `ubuntu-latest`、`windows-latest` 与 `macos-latest` 三大平台上以 `GOWORK=off` 运行完整检查：
+持续集成工作流（`.github/workflows/ci.yml`）在 `ubuntu-latest`、`windows-latest` 与 `macos-latest` 三大平台上以 `GOWORK=off` 运行完整检查：
 - `gofmt -l .`、`go mod tidy -diff` 与 `go vet ./...`
 - 覆盖全部子包的 `go test ./...`、`go test -race ./...` 与 `CGO_ENABLED=0 go test ./...`（在临时目录中验证真实的 Unix/`AF_UNIX` 对端凭据、Windows 强制完整性 SID 解析、ACL 锁定与拒绝路径、无 TOCTOU 双签名发布包校验、`.new`/`.old` 事务替换与失败回滚、`storemove` 异常分支以及系统符号链接别名处理，全程不在宿主机安装任何特权服务）
 - `go run ./tools/checkdocs` 校验 `doc/en-us/` 与 `doc/zh-cn/` 的结构一致性

@@ -39,7 +39,7 @@
 
 ## Verification Coverage
 
-Continuous integration (`.github/workflows/verify.yml`) runs on `ubuntu-latest`, `windows-latest`, and `macos-latest` with `GOWORK=off`, executing:
+Continuous integration (`.github/workflows/ci.yml`) runs on `ubuntu-latest`, `windows-latest`, and `macos-latest` with `GOWORK=off`, executing:
 - `gofmt -l .`, `go mod tidy -diff`, and `go vet ./...`
 - `go test ./...`, `go test -race ./...`, and `CGO_ENABLED=0 go test ./...` across all packages (exercising live Unix/`AF_UNIX` peer credentials, Windows mandatory integrity SID parsing, ACL lockdown and refusal cases, TOCTOU-free dual-signature bundle verification, transactional `.new`/`.old` rollbacks, `storemove` failure modes, and symlink/alias-safe temporary roots without installing host-wide services)
 - `go run ./tools/checkdocs` for structural parity between `doc/en-us/` and `doc/zh-cn/`
