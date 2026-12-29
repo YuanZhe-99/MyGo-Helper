@@ -17,4 +17,4 @@
 
 ## License Boundary
 
-All direct and transitive Go dependencies use permissive BSD-3-Clause licenses compatible with `MyGo-Helper`'s MIT license. Whenever a dependency version is updated in `go.mod`, update both the version table above (and its `doc/zh-cn/third-party.md` mirror) and the attribution headers in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) in the same commit.
+All direct and transitive Go dependencies use permissive BSD-3-Clause licenses compatible with `MyGo-Helper`'s MIT license. Whenever a dependency version is updated in `go.mod`, update the version tables in [README.md](README.md) and this document (along with their `doc/zh-cn/` mirrors) and the attribution headers in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) in the same commit.

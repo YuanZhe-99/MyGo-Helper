@@ -2,8 +2,8 @@
 
 ## v0.1.2
 
-- `Spec.WatchAppGoneOnChange` coalesces directory events and keeps a separate one-minute confirmation window before reporting an absent installation. Hosts without a live event source retain minute-based checks.
-- Verified Go `1.27.5`, `github.com/cloudflare/circl` `v1.6.5`, `golang.org/x/mod` `v0.44.0` and `golang.org/x/sys` `v0.51.0`. Direct dependencies are unchanged.
+- **Service retirement notifications**: Added `Spec.WatchAppGoneOnChange` to coalesce burst directory-change events within 250 ms while preserving an unshortenable one-minute second confirmation window before reporting an absent installation, with a 15-minute fallback check while healthy and automatic fallback to one-minute polling when no live event source is present.
+- **Verified toolchain & dependencies**: Go `1.27.5`, `github.com/cloudflare/circl` `v1.6.5`, `golang.org/x/mod` `v0.44.0`, and `golang.org/x/sys` `v0.51.0` (direct dependencies unchanged).
 
 ## v0.1.1
 

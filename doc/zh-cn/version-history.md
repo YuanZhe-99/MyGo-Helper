@@ -2,8 +2,8 @@
 
 ## v0.1.2
 
-- `Spec.WatchAppGoneOnChange` 合并目录变更事件，首次发现安装目录缺失后仍须等待一分钟再确认。宿主没有可用的事件源时，继续按分钟检查。
-- 已核对 Go `1.27.5`、`github.com/cloudflare/circl` `v1.6.5`、`golang.org/x/mod` `v0.44.0` 和 `golang.org/x/sys` `v0.51.0`。直接依赖未变。
+- **服务自动停用变更通知**：新增 `Spec.WatchAppGoneOnChange`，在 250 毫秒窗口内合并突发目录变更事件，首次发现安装缺失后仍保持不可缩短的一分钟二次缺失确认窗口，安装正常时按 15 分钟周期做兜底检查，无可用事件源时自动保持一分钟轮询。
+- **经核验的工具链与依赖版本**：Go `1.27.5`、`github.com/cloudflare/circl` `v1.6.5`、`golang.org/x/mod` `v0.44.0` 与 `golang.org/x/sys` `v0.51.0`（直接依赖未变）。
 
 ## v0.1.1
 

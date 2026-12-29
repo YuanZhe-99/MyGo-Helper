@@ -17,4 +17,4 @@
 
 ## 许可证边界
 
-所有直接与传递 Go 依赖均采用与 `MyGo-Helper` MIT 许可证兼容的宽松 BSD-3-Clause 许可证。每当 `go.mod` 中的依赖版本升级时，必须在同一提交中同步更新上方版本表（含英文原版 `doc/en-us/third-party.md`）以及 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) 中的版本署名标题。
+所有直接与传递 Go 依赖均采用与 `MyGo-Helper` MIT 许可证兼容的宽松 BSD-3-Clause 许可证。每当 `go.mod` 中的依赖版本升级时，必须在同一提交中同步更新 [README.md](README.md) 与本文档中的版本表（含 `doc/en-us/` 对应文件）以及 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) 中的版本署名标题。
